@@ -1,0 +1,24 @@
+{% extends 'layout.html' %}
+
+{% block content %}
+    <h2>Enter Donation</h2>
+    <form method="POST">
+        <label for="search_donor">Search Donor (by Name or ID):</label>
+        <input type="text" id="search_donor" name="search_donor" onkeyup="searchDonor()">
+        <div id="search-results" class="search-results"></div>
+
+        <label for="donor_id">Donor ID:</label>
+        <input type="text" id="donor_id" name="donor_id" readonly>
+
+        <label for="donor_name">Donor Name:</label>
+        <input type="text" id="donor_name" name="donor_name" readonly>
+
+        <label for="amount">Amount:</label>
+        <input type="number" id="amount" name="amount" step="0.01" required>
+
+        <label for="collector_name">Collector Name:</label>
+        <input type="text" id="collector_name" name="collector_name" required>
+
+        <button type="submit">Save Donation</button>
+    </form>
+{% endblock %}

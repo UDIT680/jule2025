@@ -1,0 +1,33 @@
+{% extends 'layout.html' %}
+
+{% block content %}
+    <h2>Donors</h2>
+    <a href="{{ url_for('add_donor') }}">Add New Donor</a>
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Village/Town</th>
+                <th>Phone</th>
+                <th>District</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for donor in donors %}
+            <tr>
+                <td>{{ donor.id }}</td>
+                <td>{{ donor.donor_name }}</td>
+                <td>{{ donor.village_town }}</td>
+                <td>{{ donor.phone_no }}</td>
+                <td>{{ donor.district }}</td>
+                <td>
+                    <a href="{{ url_for('edit_donor', donor_id=donor.id) }}">Edit</a>
+                    <a href="{{ url_for('delete_donor', donor_id=donor.id) }}" onclick="return confirm('Are you sure?')">Delete</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% endblock %}

@@ -1,0 +1,14 @@
+{% extends 'layout.html' %}
+
+{% block content %}
+    <h2>Edit Donation</h2>
+    <form method="POST">
+        <label for="amount">Amount:</label>
+        <input type="number" id="amount" name="amount" step="0.01" value="{{ donation.amount }}" required>
+
+        <label for="collector_name">Collector Name:</label>
+        <input type="text" id="collector_name" name="collector_name" value="{{ donation.collector_name }}" required>
+
+        <button type="submit">Save Changes</button>
+    </form>
+{% endblock %}

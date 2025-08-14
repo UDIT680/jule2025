@@ -1,0 +1,40 @@
+{% extends 'layout.html' %}
+
+{% block content %}
+    <h1>Dashboard</h1>
+
+    <div class="dashboard-metrics">
+        <div class="metric">
+            <h2>Total Donors</h2>
+            <p>{{ total_donors }}</p>
+        </div>
+        <div class="metric">
+            <h2>Total Donation Amount</h2>
+            <p>${{ total_donation_amount or 0 }}</p>
+        </div>
+        <div class="metric">
+            <h2>Donations Today</h2>
+            <p>{{ donations_today }}</p>
+        </div>
+    </div>
+
+    <h2>Recent Donations</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Donor Name</th>
+                <th>Amount</th>
+                <th>Date</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for donation in recent_donations %}
+            <tr>
+                <td>{{ donation.donor.donor_name }}</td>
+                <td>${{ donation.amount }}</td>
+                <td>{{ donation.donation_date.strftime('%Y-%m-%d') }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% endblock %}

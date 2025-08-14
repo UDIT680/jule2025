@@ -1,0 +1,29 @@
+{% extends 'layout.html' %}
+
+{% block content %}
+    <h2>{{ 'Edit' if donor else 'Add' }} Donor</h2>
+    <form method="POST">
+        <label for="donor_name">Name:</label>
+        <input type="text" id="donor_name" name="donor_name" value="{{ donor.donor_name if donor else '' }}" required>
+
+        <label for="village_town">Village/Town:</label>
+        <input type="text" id="village_town" name="village_town" value="{{ donor.village_town if donor else '' }}">
+
+        <label for="phone_no">Phone No:</label>
+        <input type="text" id="phone_no" name="phone_no" value="{{ donor.phone_no if donor else '' }}">
+
+        <label for="whatsapp_no">WhatsApp No:</label>
+        <input type="text" id="whatsapp_no" name="whatsapp_no" value="{{ donor.whatsapp_no if donor else '' }}">
+
+        <label for="email">Email:</label>
+        <input type="email" id="email" name="email" value="{{ donor.email if donor else '' }}">
+
+        <label for="district">District:</label>
+        <input type="text" id="district" name="district" value="{{ donor.district if donor else '' }}">
+
+        <label for="area_code">Area Code:</label>
+        <input type="text" id="area_code" name="area_code" value="{{ donor.area_code if donor else '' }}">
+
+        <button type="submit">Save</button>
+    </form>
+{% endblock %}
